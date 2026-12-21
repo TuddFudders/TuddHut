@@ -164,7 +164,8 @@ def bulb(cx, cy, direction, tilt, sc=1.0):
         s.shadow.inherit = False
         if glow:
             spPr = s._element.spPr
-            eff = etree.SubElement(spPr, qn('a:effectLst'))
+            eff = spPr.find(qn('a:effectLst'))
+            if eff is None: eff = etree.SubElement(spPr, qn('a:effectLst'))
             g = etree.SubElement(eff, qn('a:glow'), rad='50800')
             c = etree.SubElement(g, qn('a:srgbClr'), val=fill)
             etree.SubElement(c, qn('a:alpha'), val='55000')
